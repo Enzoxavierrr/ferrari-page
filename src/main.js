@@ -292,10 +292,11 @@ async function boot() {
   let to; const remeasure = () => { if (vw !== root.clientWidth || vh !== stick.offsetHeight || ch !== Math.max(stick.offsetHeight, world.offsetHeight)) measure(); }; addEventListener('resize', () => { clearTimeout(to); to = setTimeout(remeasure, 60); }); new ResizeObserver(() => { const h = root.scrollHeight; if (Math.abs(h - ch - docH) > 2) measure(); }).observe($('main'));
   // um de cada vez: compilando e preparando as palavras juntos, um espera o outro e a tela para
   try { await compiled; await stage?.debut(breathe); } catch (e) { console.error(e); noStage(); measure(); }
+  // a página sempre começa do topo: só um link direto para uma cena (#turbo) abre nela
+  const id = location.hash.slice(1), at = sections[id] ? id : ''; if (!at) scrollTo(0, 0);
   await nextFrame(); await warmUp(); // daqui em diante, só com alguém olhando
-  // com a porta ainda fechada: pula para a âncora, se houver, e deixa a cena rodando. O scroll só destrava quando a porta sobe
-  const at = location.hash.slice(1); if (at && sections[at]) goTo(at, true);
-  const hero = !reduced && !at && scrollY < vh * 0.6; if (hero) { S.enter = 1; S.wordIn = 0; } gsap.ticker.add(frame);
+  // com a porta ainda fechada, a cena já fica rodando. O scroll só destrava quando a porta sobe
+  if (at) goTo(at, true); const hero = !reduced && !at; if (hero) { S.enter = 1; S.wordIn = 0; } gsap.ticker.add(frame);
   await fill(); await nextFrame(); body.classList.replace('is-loading', 'is-ready'); lenis?.start(); opening(hero); await new Promise((r) => setTimeout(r, 2500));
   quality();
 }
