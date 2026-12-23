@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ferrari 458 Spider</title>
+<meta name="description" content="A Ferrari 458 Spider em 3D: abra a capota com o scroll, segure o botão de partida até 9.000 rpm e escolha a cor. Projeto de portfólio, sem vínculo com a Ferrari.">
+<meta name="theme-color" content="#08080a">
+<meta property="og:title" content="Sem capota. Sem turbo. Sem discussão.">
+<meta property="og:description" content="Ferrari 458 Spider em 3D, no navegador. Role para acelerar.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="assets/img/og.jpg">
+<link rel="icon" href="assets/img/cavalinho-32.png" type="image/png" sizes="32x32">
+<link rel="icon" href="assets/img/cavalinho-16.png" type="image/png" sizes="16x16">
+<link rel="icon" href="assets/img/cavalinho-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="assets/img/cavalinho-180.png">
+<link rel="preload" href="assets/fonts/anybody-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body class="is-loading">
+<a class="skip" href="#conteudo">Pular para o conteúdo</a>
+
+<div class="loader" id="loader" role="status" aria-label="Carregando">
+  <span class="loader-u" aria-hidden="true">rpm</span>
+  <div class="loader-n" id="loader-n" aria-hidden="true"><span class="reel"><span id="loader-reel"><i>0</i><i>1</i><i>2</i><i>3</i><i>4</i><i>5</i><i>6</i><i>7</i><i>8</i><i>9</i></span></span><span>.000</span></div>
+  <i class="loader-line" id="loader-line" aria-hidden="true"></i>
+</div>
+
+<!-- Atrás do carro: cor do estúdio e palavras gigantes. Os títulos reais estão no <main>. -->
+<div class="world" id="world" aria-hidden="true">
+  <div class="wash" id="curtain"></div>
+  <div class="wash" id="wash"></div>
+  <div class="sem" id="sem">Sem</div>
+  <div class="word" data-word="capota"></div>
+  <div class="word" data-word="turbo"></div>
+  <div class="word" data-word="resistência"></div>
+  <div class="word" data-word="discussão"></div>
+  <div class="word" data-word="você"></div>
+  <div class="fourteen" id="fourteen"><span>1</span><span>4</span></div>
+</div>
+
+<canvas id="gl" aria-hidden="true"></canvas>
+<div class="grain" aria-hidden="true"></div>
+
+<header class="bar">
+  <a class="brand" href="#capota">Ferrari <span>458 Spider</span></a>
+  <nav class="nav" aria-label="Capítulos">
+    <span class="nav-sem">Sem</span>
+    <a href="#capota" data-nav="capota">capota</a>
+    <a href="#turbo" data-nav="turbo">turbo</a>
+    <a href="#resistencia" data-nav="resistencia">resistência</a>
+    <a href="#discussao" data-nav="discussao">discussão</a>
+    <a href="#voce" data-nav="voce">você</a>
+  </nav>
+  <button class="sound" id="sound" type="button" aria-pressed="false">
+    <span class="sound-t">Som</span>
+    <span class="sound-b" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+  </button>
+</header>
+<p class="timer" id="timer" aria-hidden="true"><b id="sec">0,0</b><span id="step">Os vidros descem</span></p>
+
+<main id="conteudo">
+
+  <section class="act" id="capota" data-act style="--len:560">
+    <div class="stick">
+      <h1 class="sr">Sem capota<span>. Ferrari 458 Spider</span></h1>
+      <noscript><img class="still" src="assets/img/458.webp" width="1500" height="574" alt="Ferrari 458 Spider vermelha com a capota aberta"></noscript>
+      <p class="note" data-in="hero">A 458 Spider guarda a própria capota em 14&nbsp;segundos. Role&nbsp;e&nbsp;veja.</p>
+      <p class="sr">Em 14 segundos os vidros descem, a tampa do motor levanta, dois painéis de alumínio giram 180° e somem atrás dos bancos.</p>
+      <div class="top">
+        <div class="top-a">
+          <h2 class="mid">Catorze segundos até o céu.</h2>
+        </div>
+        <div class="top-b">
+          <p>A capota é toda de alumínio. Pesa 25&nbsp;kg a menos que uma de lona e cabe em 100&nbsp;litros, bem na frente do motor.</p>
+          <p>Motor central-traseiro com capota rígida retrátil: ninguém tinha feito antes.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="act dark" id="turbo" data-act style="--len:560">
+    <div class="stick">
+      <h2 class="sr">Sem turbo</h2>
+      <div class="ignite" id="ignite">
+        <button type="button" id="throttle" aria-label="Segure para acelerar o motor">
+          <svg viewBox="0 0 120 120" aria-hidden="true"><circle class="ring-bg" cx="60" cy="60" r="56"/><circle class="ring" cx="60" cy="60" r="56" pathLength="1"/></svg>
+        </button>
+        <p class="ignite-t" id="ignite-t">Segure para <br>acelerar</p>
+      </div>
+      <p class="lead turbo-lead" id="turbo-lead">Turbo empurra ar para dentro do motor. Este V8 de 4,5&nbsp;litros puxa o dele sozinho, e por isso sobe liso até 9.000&nbsp;rpm.</p>
+      <ul class="marks" id="marks">
+        <li data-rpm="3250"><b>80%</b><span>do torque a&nbsp;3.250&nbsp;rpm</span></li>
+        <li data-rpm="6000"><b>540&nbsp;Nm</b><span>de torque a&nbsp;6.000&nbsp;rpm</span></li>
+        <li data-rpm="9000"><b>570&nbsp;cv</b><span>de potência a&nbsp;9.000&nbsp;rpm</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="line dark" id="linhagem" style="--len:400">
+    <div class="stick">
+      <header class="line-h">
+        <h2 class="mid">Quarenta anos atrás de giro.</h2>
+        <p>Rotação em que cada V8 central entrega a potência máxima.</p>
+      </header>
+      <ol class="rows" id="rows">
+        <li data-rpm="7700"><time>1975</time><b>308 GTB</b><i></i><output>7.700</output></li>
+        <li data-rpm="7000"><time>1985</time><b>328 GTB</b><i></i><output>7.000</output></li>
+        <li data-rpm="7200"><time>1989</time><b>348 TB</b><i></i><output>7.200</output></li>
+        <li data-rpm="8250"><time>1994</time><b>F355</b><i></i><output>8.250</output></li>
+        <li data-rpm="8500"><time>1999</time><b>360 Modena</b><i></i><output>8.500</output></li>
+        <li data-rpm="8500"><time>2004</time><b>F430</b><i></i><output>8.500</output></li>
+        <li data-rpm="9000" class="peak"><time>2009</time><b>458 Italia</b><i></i><output>9.000</output></li>
+        <li data-rpm="8000" class="after"><time>2015</time><b>488 GTB</b><i></i><output>8.000 <span>com turbo</span></output></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="act dark" id="resistencia" data-act style="--len:520">
+    <div class="stick">
+      <h2 class="sr">Sem resistência</h2>
+      <div class="speed" id="speed"><output id="kmh">0</output><span>km/h</span></div>
+      <p class="note" data-in="air-a">Cerca de 12% mais eficiente contra o ar que a antiga F430&nbsp;Spider.</p>
+      <div class="air-b" data-in="air-b">
+        <h3 class="mid">As aletas cedem de propósito.</h3>
+        <p>Elas apertam a frente contra o chão. Quando a velocidade sobe, curvam, fecham parte da entrada dos radiadores e cortam o arrasto.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="act" id="discussao" data-act style="--len:320">
+    <div class="stick" id="spin">
+      <h2 class="sr">Sem discussão<span>: escolha a cor</span></h2>
+      <p class="note color-lead" id="color-lead" aria-live="polite"><span class="whole"><span id="color-line">Vermelho, claro.<span class="pick"> Mas&nbsp;pode&nbsp;escolher.</span></span></span></p>
+      <fieldset class="paints" id="paints"><legend class="sr">Cor da carroceria</legend></fieldset>
+      <button type="button" class="hint" id="hint">Arraste para girar</button>
+    </div>
+  </section>
+
+  <section class="act" id="voce" data-act style="--len:380">
+    <div class="stick">
+      <h2 class="sr">Sem você</h2>
+      <div class="end" id="end">
+        <p class="lead">A 458 saiu de linha em 2015. As melhores ainda trocam de mãos, certificadas pela própria Ferrari.</p>
+        <a class="cta" id="cta" href="https://preowned.ferrari.com/" target="_blank" rel="noopener noreferrer"><span>Resolver isso</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <p class="foot-a">© 2026 Enzo Xavier. Projeto de portfólio.</p>
+  <p class="foot-b">Sem vínculo com a Ferrari S.p.A. Ferrari, 458 Spider e o Cavallino Rampante são marcas da Ferrari. Dados técnicos: <a href="https://www.ferrari.com/en-EN/auto/458-spider" target="_blank" rel="noopener noreferrer">ferrari.com</a>. Modelo 3D: <a href="https://github.com/mrdoob/three.js/tree/dev/examples/models/gltf" target="_blank" rel="noopener noreferrer">vicent091036, via three.js</a>.</p>
+</footer>
+
+<div class="tach" id="tach" aria-hidden="true">
+  <p class="tach-n"><output id="tach-n">1.000</output> rpm</p>
+  <canvas id="tach-c"></canvas>
+</div>
+
+<!-- sem JavaScript: uma tela por capítulo, com os títulos reais no lugar do 3D -->
+<noscript><style>
+.is-loading { overflow: auto; } .loader, .sound, .timer, .ignite, .paints, .hint, .tach, .speed { display: none !important; }
+main section { height: auto !important; margin-top: 0 !important; } main .stick { position: relative; }
+main h1.sr, main h2.sr { left: var(--m); top: 12vh; width: auto; height: auto; clip-path: none; font-size: 11vw; line-height: 1; font-weight: 560; } main .sr span, .pick { display: none; }
+.note { top: calc(15vh + 11vw); left: var(--m); right: auto; transform: none; } .air-b { top: auto; bottom: 104px; } .rows b { font-stretch: 100% !important; } @media (max-aspect-ratio: 85/100), (max-width: 1100px) { .nav { display: none; } }
+.still { opacity: 1; height: auto; bottom: 26vh; width: min(70vw, 100vh); margin-left: max(-35vw, -50vh); } @media (max-aspect-ratio: 85/100) { .still { bottom: 48vh; width: 92vw; margin-left: -46vw; } }
+</style></noscript>
+<!-- se o script não baixar, vale a versão sem JavaScript em vez de uma tela preta -->
+<script src="js/app.js" defer onerror="document.querySelectorAll('noscript').forEach((n) => { n.outerHTML = n.textContent; })"></script>
+</body>
+</html>
