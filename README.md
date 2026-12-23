@@ -2,7 +2,9 @@
 
 Uma landing page em 3D guiada pelo scroll. A capota abre, o motor sobe até 9.000 rpm, o vento aparece e a cor do carro muda a página inteira.
 
-![A capota da 458 Spider abrindo conforme a página rola](docs/capota.webp)
+**[Ver no ar](https://enzoxavierrr.github.io/ferrari-page/)**
+
+[![A capota da 458 Spider abrindo conforme a página rola](docs/capota.webp)](https://enzoxavierrr.github.io/ferrari-page/)
 
 Projeto de portfólio, sem vínculo com a Ferrari.
 
