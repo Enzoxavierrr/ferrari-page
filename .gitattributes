@@ -1,0 +1,7 @@
+* text=auto eol=lf
+*.glb binary
+*.bin binary
+*.webp binary
+*.woff2 binary
+js/app.js linguist-generated
+assets/model/embed.js linguist-generated
